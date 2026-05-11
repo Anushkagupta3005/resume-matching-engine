@@ -1,0 +1,98 @@
+(base) anushkagupta@Anushkas-MacBook-Air resume-matching-engine % python main.py
+
+────────────────────────────────────────────────────────────
+  STEP 1 & 2 — Normalized + Deduplicated Resumes
+────────────────────────────────────────────────────────────
+  Arjun Sharma         → ['python', 'machine_learning', 'sql', 'pandas', 'numpy', 'deep_learning']
+  Priya Nair           → ['javascript', 'react', 'nodejs', 'mongodb', 'rest_api', 'html_css']
+  Rahul Gupta          → ['java', 'spring_boot', 'mysql', 'microservices', 'docker', 'kubernetes']
+  Sneha Patel          → ['python', 'tensorflow', 'keras', 'nlp', 'bert', 'data_visualization']
+  Vikram Singh         → ['cpp', 'algorithms', 'data_structures', 'competitive_programming', 'python']
+  Ananya Krishnan      → ['javascript', 'vue', 'python', 'flask', 'postgresql', 'aws', 'ci_cd']
+  Karan Mehta          → ['python', 'machine_learning', 'xgboost', 'feature_engineering', 'sql', 'data_visualization']
+  Deepika Rao          → ['java', 'android', 'kotlin', 'firebase', 'rest_api', 'ui_ux', 'figma']
+  Aditya Kumar         → ['react', 'typescript', 'graphql', 'redux', 'tailwind', 'nodejs', 'jest']
+  Meera Iyer           → ['python', 'r', 'statistics', 'machine_learning', 'regression', 'clustering', 'data_visualization']
+
+────────────────────────────────────────────────────────────
+  STEP 3 — Shared Vocabulary (alphabetically sorted)
+────────────────────────────────────────────────────────────
+  Total unique skills : 48
+  ['algorithms', 'android', 'aws', 'bert', 'ci_cd', 'clustering', 'competitive_programming', 'cpp', 'data_structures', 'data_visualization', 'deep_learning', 'docker', 'feature_engineering', 'figma', 'firebase', 'flask', 'graphql', 'html_css', 'java', 'javascript', 'jest', 'keras', 'kotlin', 'kubernetes', 'machine_learning', 'microservices', 'mongodb', 'mysql', 'nlp', 'nodejs', 'numpy', 'pandas', 'postgresql', 'python', 'r', 'react', 'redux', 'regression', 'rest_api', 'spring_boot', 'sql', 'statistics', 'tailwind', 'tensorflow', 'typescript', 'ui_ux', 'vue', 'xgboost']
+
+────────────────────────────────────────────────────────────
+  STEP 4 — TF-IDF Vectors (non-zero entries only)
+────────────────────────────────────────────────────────────
+  Arjun Sharma         → {'deep_learning': 0.3838, 'machine_learning': 0.2007, 'numpy': 0.3838, 'pandas': 0.3838, 'python': 0.0851, 'sql': 0.2682}
+  Priya Nair           → {'html_css': 0.3838, 'javascript': 0.2682, 'mongodb': 0.3838, 'nodejs': 0.2682, 'react': 0.2682, 'rest_api': 0.2682}
+  Rahul Gupta          → {'docker': 0.3838, 'java': 0.2682, 'kubernetes': 0.3838, 'microservices': 0.3838, 'mysql': 0.3838, 'spring_boot': 0.3838}
+  Sneha Patel          → {'bert': 0.3838, 'data_visualization': 0.2007, 'keras': 0.3838, 'nlp': 0.3838, 'python': 0.0851, 'tensorflow': 0.3838}
+  Vikram Singh         → {'algorithms': 0.4605, 'competitive_programming': 0.4605, 'cpp': 0.4605, 'data_structures': 0.4605, 'python': 0.1022}
+  Ananya Krishnan      → {'aws': 0.3289, 'ci_cd': 0.3289, 'flask': 0.3289, 'javascript': 0.2299, 'postgresql': 0.3289, 'python': 0.073, 'vue': 0.3289}
+  Karan Mehta          → {'data_visualization': 0.2007, 'feature_engineering': 0.3838, 'machine_learning': 0.2007, 'python': 0.0851, 'sql': 0.2682, 'xgboost': 0.3838}
+  Deepika Rao          → {'android': 0.3289, 'figma': 0.3289, 'firebase': 0.3289, 'java': 0.2299, 'kotlin': 0.3289, 'rest_api': 0.2299, 'ui_ux': 0.3289}
+  Aditya Kumar         → {'graphql': 0.3289, 'jest': 0.3289, 'nodejs': 0.2299, 'react': 0.2299, 'redux': 0.3289, 'tailwind': 0.3289, 'typescript': 0.3289}
+  Meera Iyer           → {'clustering': 0.3289, 'data_visualization': 0.172, 'machine_learning': 0.172, 'python': 0.073, 'r': 0.3289, 'regression': 0.3289, 'statistics': 0.3289}
+
+────────────────────────────────────────────────────────────
+  STEP 5 — JD Binary Vectors (active skills only)
+────────────────────────────────────────────────────────────
+  JD-1 — Kakao (ML Engineer)
+    Active skills (10) : ['bert', 'data_visualization', 'deep_learning', 'feature_engineering', 'machine_learning', 'nlp', 'python', 'sql', 'statistics', 'tensorflow']
+  JD-2 — Naver (Backend Engineer)
+    Active skills (9) : ['ci_cd', 'docker', 'java', 'kubernetes', 'microservices', 'mysql', 'postgresql', 'rest_api', 'spring_boot']
+  JD-3 — Line (Frontend Engineer)
+    Active skills (11) : ['aws', 'graphql', 'html_css', 'javascript', 'jest', 'nodejs', 'react', 'redux', 'rest_api', 'typescript', 'vue']
+
+────────────────────────────────────────────────────────────
+  STEP 6 — Cosine Similarity (all candidates)
+────────────────────────────────────────────────────────────
+
+  JD-1 — Kakao (ML Engineer)
+    Sneha Patel           0.5696
+    Karan Mehta           0.5341
+    Arjun Sharma          0.3958
+    Meera Iyer            0.3345
+    Vikram Singh          0.0349
+    Ananya Krishnan       0.0298
+    Aditya Kumar          0.0000
+    Deepika Rao           0.0000
+    Priya Nair            0.0000
+    Rahul Gupta           0.0000
+
+  JD-2 — Naver (Backend Engineer)
+    Rahul Gupta           0.8109
+    Ananya Krishnan       0.2833
+    Deepika Rao           0.1906
+    Priya Nair            0.1172
+    Aditya Kumar          0.0000
+    Arjun Sharma          0.0000
+    Karan Mehta           0.0000
+    Meera Iyer            0.0000
+    Sneha Patel           0.0000
+    Vikram Singh          0.0000
+
+  JD-3 — Line (Frontend Engineer)
+    Aditya Kumar          0.6657
+    Priya Nair            0.5756
+    Ananya Krishnan       0.3458
+    Deepika Rao           0.0862
+    Arjun Sharma          0.0000
+    Karan Mehta           0.0000
+    Meera Iyer            0.0000
+    Rahul Gupta           0.0000
+    Sneha Patel           0.0000
+    Vikram Singh          0.0000
+
+────────────────────────────────────────────────────────────
+  FINAL RANKINGS — Top 3 Candidates per JD
+────────────────────────────────────────────────────────────
+
+  JD-1 — Kakao (ML Engineer)
+  Sneha Patel(0.57), Karan Mehta(0.53), Arjun Sharma(0.40)
+
+  JD-2 — Naver (Backend Engineer)
+  Rahul Gupta(0.81), Ananya Krishnan(0.28), Deepika Rao(0.19)
+
+  JD-3 — Line (Frontend Engineer)
+  Aditya Kumar(0.67), Priya Nair(0.58), Ananya Krishnan(0.35)
